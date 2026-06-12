@@ -1,0 +1,32 @@
+{%- comment -%}
+  Renders a product or variant price.
+  Usage: {% render 'price', product: product, use_variant: true, size: 'lg' %}
+{%- endcomment -%}
+{%- liquid
+  if use_variant
+    assign target = product.selected_or_first_available_variant
+  else
+    assign target = product
+  endif
+
+  assign compare_at_price = target.compare_at_price
+  assign price = target.price | default: 1999
+  assign available = target.available | default: false
+  assign money_price = price | money
+
+  if product.quantity_price_breaks_configured?
+    assign money_price = price | money
+  endif
+-%}
+<div class="price{% if size == 'lg' %} price--large{% endif %}{% if available == false %} price--sold-out{% endif %}{% if compare_at_price > price %} price--on-sale{% endif %}">
+  <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
+  {%- if product.price_varies and use_variant != true -%}
+    <span class="price__current">{{ 'products.product.price.from_price_html' | t: price: money_price }}</span>
+  {%- else -%}
+    <span class="price__current">{{ money_price }}</span>
+  {%- endif -%}
+  {%- if compare_at_price > price -%}
+    <span class="visually-hidden">{{ 'products.product.price.sale_price' | t }}</span>
+    <s class="price__compare">{{ compare_at_price | money }}</s>
+  {%- endif -%}
+</div>

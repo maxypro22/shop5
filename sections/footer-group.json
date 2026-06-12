@@ -1,0 +1,30 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "links": {
+          "type": "link_list",
+          "settings": {
+            "heading": "روابط سريعة"
+          }
+        },
+        "newsletter": {
+          "type": "newsletter",
+          "settings": {
+            "heading": "اشترك في نشرتنا",
+            "subtext": "احصل على أحدث العروض والمنتجات الجديدة في بريدك."
+          }
+        }
+      },
+      "block_order": ["links", "newsletter"],
+      "settings": {
+        "text": "<p>وجهتكم الأولى للتسوق الراقي والمتميز في عالم العطور والساعات والأزياء.</p>",
+        "show_payment_icons": true
+      }
+    }
+  },
+  "order": ["footer"]
+}

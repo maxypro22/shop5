@@ -1,0 +1,46 @@
+<div class="section">
+  <div class="page-width">
+    <h1 class="page-title">{{ blog.title | escape }}</h1>
+    {%- paginate blog.articles by 12 -%}
+      <ul class="product-grid" role="list" style="--columns: 3;">
+        {%- for article in blog.articles -%}
+          <li class="product-grid__item">
+            <article class="article-card">
+              {%- if article.image -%}
+                <a href="{{ article.url }}" class="article-card__media" tabindex="-1">
+                  <img
+                    src="{{ article.image | image_url: width: 720 }}"
+                    srcset="{{ article.image | image_url: width: 480 }} 480w, {{ article.image | image_url: width: 720 }} 720w"
+                    sizes="(min-width: 990px) 400px, 100vw"
+                    alt="{{ article.image.alt | escape }}"
+                    loading="lazy"
+                    width="{{ article.image.width }}"
+                    height="{{ article.image.height }}"
+                    class="article-card__image"
+                  >
+                </a>
+              {%- endif -%}
+              <div class="article-card__content">
+                <p class="label-sm article-card__meta">{{ article.published_at | date: format: 'abbreviated_date' }}</p>
+                <h2 class="headline-sm"><a href="{{ article.url }}" class="product-card__link">{{ article.title | escape }}</a></h2>
+                <p class="body-md article-card__excerpt">{{ article.excerpt_or_content | strip_html | truncatewords: 20 }}</p>
+                <a href="{{ article.url }}" class="section__link label-md">
+                  {{ 'blogs.article.read_more' | t }}
+                  {% render 'icon', name: 'arrow-end', size: 16 %}
+                </a>
+              </div>
+            </article>
+          </li>
+        {%- endfor -%}
+      </ul>
+      {% render 'pagination', paginate: paginate %}
+    {%- endpaginate -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Blog",
+  "settings": []
+}
+{% endschema %}

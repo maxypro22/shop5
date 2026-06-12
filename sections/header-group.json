@@ -1,0 +1,21 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "settings": {
+        "text": "شحن مجاني للطلبات فوق 200 ريال"
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "logo_width": 120,
+        "show_search": true,
+        "sticky": true
+      }
+    }
+  },
+  "order": ["announcement", "header"]
+}

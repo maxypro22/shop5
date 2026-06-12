@@ -1,0 +1,99 @@
+<div class="section">
+  <div class="page-width">
+    <h1 class="page-title">{{ 'templates.cart.title' | t }}</h1>
+
+    {%- if cart == empty -%}
+      <div class="empty-state">
+        {% render 'icon', name: 'cart', size: 48 %}
+        <p class="headline-sm">{{ 'sections.cart.empty' | t }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="button button--primary">{{ 'sections.cart.continue_shopping' | t }}</a>
+      </div>
+    {%- else -%}
+      <form action="{{ routes.cart_url }}" method="post" id="CartPageForm" class="cart-page">
+        <div class="cart-page__items">
+          <table class="cart-table">
+            <thead>
+              <tr class="label-sm">
+                <th colspan="2" scope="col">{{ 'templates.cart.product' | t }}</th>
+                <th scope="col" class="cart-table__center">{{ 'templates.cart.quantity' | t }}</th>
+                <th scope="col" class="cart-table__end">{{ 'templates.cart.total' | t }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {%- for item in cart.items -%}
+                <tr class="cart-item" data-line="{{ forloop.index }}">
+                  <td class="cart-item__media-cell">
+                    <a href="{{ item.url }}" class="cart-item__media">
+                      {%- if item.image -%}
+                        <img src="{{ item.image | image_url: width: 200 }}" alt="{{ item.image.alt | escape }}" loading="lazy" width="100" height="100" class="cart-item__image">
+                      {%- else -%}
+                        {{ 'product-1' | placeholder_svg_tag: 'cart-item__image placeholder' }}
+                      {%- endif -%}
+                    </a>
+                  </td>
+                  <td class="cart-item__details-cell">
+                    <a href="{{ item.url }}" class="cart-item__title label-md">{{ item.product.title | escape }}</a>
+                    {%- unless item.product.has_only_default_variant -%}
+                      <p class="cart-item__variant label-sm">{{ item.variant.title | escape }}</p>
+                    {%- endunless -%}
+                    <p class="cart-item__price label-md">{{ item.final_price | money }}</p>
+                  </td>
+                  <td class="cart-table__center">
+                    <div class="cart-item__actions">
+                      {% render 'quantity-input', value: item.quantity, name: 'updates[]', line: forloop.index %}
+                      <button
+                        type="button"
+                        class="cart-item__remove"
+                        aria-label="{{ 'sections.cart.remove' | t }} - {{ item.title | escape }}"
+                        data-cart-remove
+                        data-index="{{ forloop.index }}"
+                      >
+                        {% render 'icon', name: 'trash', size: 18 %}
+                      </button>
+                    </div>
+                  </td>
+                  <td class="cart-table__end cart-item__line-total label-md">{{ item.final_line_price | money }}</td>
+                </tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="cart-page__summary">
+          <div class="cart-summary">
+            {%- if settings.cart_show_note -%}
+              <details class="cart-note">
+                <summary class="label-md">{{ 'sections.cart.note' | t }}</summary>
+                <textarea class="field__input cart-note__input" name="note" placeholder="{{ 'sections.cart.note' | t }}">{{ cart.note }}</textarea>
+              </details>
+            {%- endif -%}
+            <div class="cart-summary__row">
+              <span class="body-md">{{ 'sections.cart.subtotal' | t }}</span>
+              <span class="headline-sm">{{ cart.total_price | money }}</span>
+            </div>
+            {%- if cart.cart_level_discount_applications.size > 0 -%}
+              {%- for discount in cart.cart_level_discount_applications -%}
+                <div class="cart-summary__row cart-summary__row--discount label-md">
+                  <span>{{ discount.title | escape }}</span>
+                  <span>-{{ discount.total_allocated_amount | money }}</span>
+                </div>
+              {%- endfor -%}
+            {%- endif -%}
+            <p class="cart-drawer__taxes label-sm">{{ 'sections.cart.taxes_and_shipping_at_checkout' | t }}</p>
+            <button type="submit" name="checkout" class="button button--primary button--lg button--full">
+              {{ 'sections.cart.checkout' | t }}
+            </button>
+            <p class="cart-drawer__secure label-sm">{% render 'icon', name: 'lock', size: 14 %} {{ 'sections.cart.secure_checkout' | t }}</p>
+          </div>
+        </aside>
+      </form>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Cart page",
+  "settings": []
+}
+{% endschema %}

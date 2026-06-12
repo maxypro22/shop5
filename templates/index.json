@@ -1,0 +1,123 @@
+{
+  "sections": {
+    "hero": {
+      "type": "image-banner",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "كل ما تحتاجه في مكان واحد"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "تشكيلة مختارة من العطور والساعات والأزياء والإلكترونيات"
+          }
+        },
+        "buttons": {
+          "type": "buttons",
+          "settings": {
+            "button_label": "تسوق الآن",
+            "button_link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": ["heading", "text", "buttons"],
+      "settings": {
+        "height": "large",
+        "content_position": "center",
+        "overlay_opacity": 40
+      }
+    },
+    "categories": {
+      "type": "collection-list",
+      "blocks": {
+        "cat1": { "type": "collection", "settings": {} },
+        "cat2": { "type": "collection", "settings": {} },
+        "cat3": { "type": "collection", "settings": {} },
+        "cat4": { "type": "collection", "settings": {} }
+      },
+      "block_order": ["cat1", "cat2", "cat3", "cat4"],
+      "settings": {
+        "heading": "تسوق حسب الفئة",
+        "style": "cards",
+        "columns": 4
+      }
+    },
+    "new_arrivals": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "وصل حديثاً",
+        "products_count": 8,
+        "columns": 4,
+        "show_view_all": true
+      }
+    },
+    "promo": {
+      "type": "promo-banner",
+      "settings": {
+        "eyebrow": "عرض محدود",
+        "heading": "تسوق بذكاء، في أي وقت",
+        "text": "استمتع بعروض حصرية وتجربة شراء أسرع.",
+        "button_label": "تسوق الآن"
+      }
+    },
+    "best_sellers": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "الأكثر مبيعاً",
+        "products_count": 4,
+        "columns": 4,
+        "show_view_all": true
+      }
+    },
+    "trust": {
+      "type": "multicolumn",
+      "blocks": {
+        "shipping": {
+          "type": "column",
+          "settings": {
+            "icon": "truck",
+            "title": "شحن سريع",
+            "text": "توصيل خلال 2-5 أيام عمل"
+          }
+        },
+        "secure": {
+          "type": "column",
+          "settings": {
+            "icon": "shield",
+            "title": "دفع آمن",
+            "text": "دفع آمن ومشفر 100%"
+          }
+        },
+        "returns": {
+          "type": "column",
+          "settings": {
+            "icon": "refresh",
+            "title": "إرجاع سهل",
+            "text": "إرجاع مجاني خلال 14 يوماً"
+          }
+        },
+        "support": {
+          "type": "column",
+          "settings": {
+            "icon": "support",
+            "title": "دعم على مدار الساعة",
+            "text": "فريقنا جاهز لمساعدتك في أي وقت"
+          }
+        }
+      },
+      "block_order": ["shipping", "secure", "returns", "support"],
+      "settings": {}
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "اشترك في نشرتنا",
+        "text": "كن أول من يعرف عن المنتجات الجديدة والعروض الحصرية."
+      }
+    }
+  },
+  "order": ["hero", "categories", "new_arrivals", "promo", "best_sellers", "trust", "newsletter"]
+}

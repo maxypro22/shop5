@@ -1,0 +1,24 @@
+{%- comment -%}
+  Renders a quantity input with +/- buttons.
+  Usage: {% render 'quantity-input', value: 1, name: 'quantity', form_id: id, line: line_index %}
+{%- endcomment -%}
+{%- assign qty_value = value | default: 1 -%}
+<quantity-input class="quantity">
+  <button type="button" class="quantity__button" name="minus" aria-label="{{ 'sections.cart.quantity' | t }} -">
+    {% render 'icon', name: 'minus', size: 16 %}
+  </button>
+  <input
+    type="number"
+    class="quantity__input"
+    name="{{ name | default: 'quantity' }}"
+    value="{{ qty_value }}"
+    min="1"
+    inputmode="numeric"
+    aria-label="{{ 'sections.cart.quantity' | t }}"
+    {% if form_id %}form="{{ form_id }}"{% endif %}
+    {% if line %}data-index="{{ line }}"{% endif %}
+  >
+  <button type="button" class="quantity__button" name="plus" aria-label="{{ 'sections.cart.quantity' | t }} +">
+    {% render 'icon', name: 'plus', size: 16 %}
+  </button>
+</quantity-input>

@@ -1,0 +1,84 @@
+<div class="section">
+  <div class="page-width">
+    <a href="{{ routes.account_url }}" class="link label-md">{% render 'icon', name: 'chevron-start', size: 16 %} {{ 'customer.account.return' | t }}</a>
+    <h1 class="page-title">{{ 'customer.order.title' | t: name: order.name }}</h1>
+    {%- assign order_date = order.created_at | time_tag: format: 'date_at_time' -%}
+    <p class="body-md">{{ 'customer.order.date_html' | t: date: order_date }}</p>
+    {%- if order.cancelled -%}
+      {%- assign cancelled_at = order.cancelled_at | time_tag: format: 'date_at_time' -%}
+      <p class="form-message form-message--error">{{ 'customer.order.cancelled_html' | t: date: cancelled_at }} &mdash; {{ 'customer.order.cancelled_reason' | t: reason: order.cancel_reason_label }}</p>
+    {%- endif -%}
+
+    <div class="account-layout">
+      <div class="account-orders">
+        <table class="account-table">
+          <thead>
+            <tr class="label-sm">
+              <th scope="col">{{ 'customer.order.product' | t }}</th>
+              <th scope="col">{{ 'customer.order.price' | t }}</th>
+              <th scope="col">{{ 'customer.order.quantity' | t }}</th>
+              <th scope="col">{{ 'customer.order.total' | t }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- for line_item in order.line_items -%}
+              <tr>
+                <td>
+                  {%- if line_item.url != blank -%}
+                    <a href="{{ line_item.url }}" class="link label-md">{{ line_item.title | escape }}</a>
+                  {%- else -%}
+                    <span class="label-md">{{ line_item.title | escape }}</span>
+                  {%- endif -%}
+                  {%- if line_item.sku != blank -%}
+                    <br><span class="label-sm">{{ 'customer.order.sku' | t }}: {{ line_item.sku }}</span>
+                  {%- endif -%}
+                </td>
+                <td>{{ line_item.final_price | money }}</td>
+                <td>{{ line_item.quantity }}</td>
+                <td>{{ line_item.final_line_price | money }}</td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3" class="label-md">{{ 'customer.order.subtotal' | t }}</td>
+              <td>{{ order.line_items_subtotal_price | money }}</td>
+            </tr>
+            {%- for discount_application in order.cart_level_discount_applications -%}
+              <tr>
+                <td colspan="3" class="label-md">{{ 'customer.order.discount' | t }} ({{ discount_application.title | escape }})</td>
+                <td>-{{ discount_application.total_allocated_amount | money }}</td>
+              </tr>
+            {%- endfor -%}
+            {%- for shipping_method in order.shipping_methods -%}
+              <tr>
+                <td colspan="3" class="label-md">{{ 'customer.order.shipping' | t }} ({{ shipping_method.title | escape }})</td>
+                <td>{{ shipping_method.price | money }}</td>
+              </tr>
+            {%- endfor -%}
+            {%- for tax_line in order.tax_lines -%}
+              <tr>
+                <td colspan="3" class="label-md">{{ 'customer.order.tax' | t }} ({{ tax_line.title | escape }} {{ tax_line.rate | times: 100 }}%)</td>
+                <td>{{ tax_line.price | money }}</td>
+              </tr>
+            {%- endfor -%}
+            <tr>
+              <td colspan="3" class="headline-sm">{{ 'customer.order.total' | t }}</td>
+              <td class="headline-sm">{{ order.total_net_amount | money }}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <aside class="account-details">
+        <h2 class="headline-sm">{{ 'customer.order.billing_address' | t }}</h2>
+        <p class="label-md">{{ 'customer.order.payment_status' | t }}: {{ order.financial_status_label }}</p>
+        {{ order.billing_address | format_address }}
+
+        <h2 class="headline-sm">{{ 'customer.order.shipping_address' | t }}</h2>
+        <p class="label-md">{{ 'customer.order.fulfillment_status' | t }}: {{ order.fulfillment_status_label }}</p>
+        {{ order.shipping_address | format_address }}
+      </aside>
+    </div>
+  </div>
+</div>

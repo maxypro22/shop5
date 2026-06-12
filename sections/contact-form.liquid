@@ -1,0 +1,51 @@
+<div class="section">
+  <div class="page-width page-width--narrow">
+    <h1 class="page-title">{{ section.settings.heading | default: page.title | escape }}</h1>
+
+    {%- form 'contact', class: 'contact-form' -%}
+      {%- if form.posted_successfully? -%}
+        <p class="form-message form-message--success">{% render 'icon', name: 'check', size: 16 %} {{ 'templates.contact.post_success' | t }}</p>
+      {%- elsif form.errors -%}
+        <p class="form-message form-message--error">{% render 'icon', name: 'error', size: 16 %} {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+      {%- endif -%}
+
+      <div class="contact-form__row">
+        <div class="field">
+          <label class="field__label label-sm" for="ContactName">{{ 'templates.contact.name' | t }}</label>
+          <input class="field__input" type="text" name="contact[name]" id="ContactName" value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}" autocomplete="name">
+        </div>
+        <div class="field">
+          <label class="field__label label-sm" for="ContactEmail">{{ 'templates.contact.email' | t }}</label>
+          <input class="field__input" type="email" name="contact[email]" id="ContactEmail" value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}" required autocomplete="email">
+        </div>
+      </div>
+      <div class="field">
+        <label class="field__label label-sm" for="ContactPhone">{{ 'templates.contact.phone' | t }}</label>
+        <input class="field__input" type="tel" name="contact[phone]" id="ContactPhone" value="{{ form.phone }}" autocomplete="tel">
+      </div>
+      <div class="field">
+        <label class="field__label label-sm" for="ContactMessage">{{ 'templates.contact.message' | t }}</label>
+        <textarea class="field__input" name="contact[body]" id="ContactMessage" rows="6" required>{{ form.body }}</textarea>
+      </div>
+      <button type="submit" class="button button--primary button--lg">{{ 'templates.contact.send' | t }}</button>
+    {%- endform -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Contact form",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact form"
+    }
+  ]
+}
+{% endschema %}

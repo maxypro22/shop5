@@ -1,0 +1,122 @@
+<!doctype html>
+{%- assign rtl_iso_codes = 'ar,arc,dv,fa,ha,he,khw,ks,ku,ps,ur,yi' | split: ',' -%}
+{%- assign locale_code = request.locale.iso_code | split: '-' | first -%}
+{%- if rtl_iso_codes contains locale_code -%}
+  {%- assign text_direction = 'rtl' -%}
+{%- else -%}
+  {%- assign text_direction = 'ltr' -%}
+{%- endif -%}
+<html lang="{{ request.locale.iso_code }}" dir="{{ text_direction }}">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0">
+  <meta name="theme-color" content="{{ settings.color_primary }}">
+
+  <link rel="canonical" href="{{ canonical_url }}">
+  <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  {%- if settings.favicon != blank -%}
+    <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+  {%- endif -%}
+
+  <title>
+    {{ page_title }}
+    {%- if current_tags -%}
+      {%- assign meta_tags = current_tags | join: ', ' %} &ndash; {{ 'general.meta.tags' | t: tags: meta_tags }}
+    {%- endif -%}
+    {%- if current_page != 1 %} &ndash; {{ 'general.meta.page' | t: page: current_page }}{% endif -%}
+    {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+  </title>
+
+  {%- if page_description -%}
+    <meta name="description" content="{{ page_description | escape }}">
+  {%- endif -%}
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  {% style %}
+    :root {
+      --color-primary: {{ settings.color_primary }};
+      --color-primary-dark: {{ settings.color_primary_dark }};
+      --color-on-primary: {{ settings.color_on_primary }};
+      --color-primary-soft: {{ settings.color_primary | color_mix: settings.color_background, 12 }};
+      --color-background: {{ settings.color_background }};
+      --color-surface: {{ settings.color_surface }};
+      --color-surface-low: {{ settings.color_surface | color_mix: settings.color_background, 50 }};
+      --color-text: {{ settings.color_text }};
+      --color-text-subdued: {{ settings.color_text_subdued }};
+      --color-border: {{ settings.color_border }};
+      --color-inverse: {{ settings.color_inverse }};
+      --color-on-inverse: {{ settings.color_on_inverse }};
+      --color-error: #ba1a1a;
+      --color-success: #1a7f37;
+
+      --font-body: 'Inter', 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-heading: 'Inter', 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      --radius-sm: 0.25rem;
+      --radius-button: {{ settings.radius_button }}px;
+      --radius-input: {{ settings.radius_button }}px;
+      --radius-card: {{ settings.radius_card }}px;
+      --radius-pill: 9999px;
+
+      --shadow-card: 0px 4px 20px rgba(0, 0, 0, 0.05);
+      --shadow-elevated: 0px 10px 30px rgba(0, 0, 0, 0.1);
+
+      --page-width: {{ settings.page_width }}px;
+      --gutter: 24px;
+      --gutter-mobile: 16px;
+      --section-spacing: {{ settings.section_spacing }}px;
+    }
+  {% endstyle %}
+
+  {{ 'base.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
+
+  {{ content_for_header }}
+</head>
+
+<body class="template-{{ template.name | handle }}">
+  <a class="skip-to-content visually-hidden" href="#MainContent">{{ 'accessibility.skip_to_content' | t }}</a>
+
+  {% sections 'header-group' %}
+
+  <main id="MainContent" class="main-content" role="main" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+
+  {% sections 'footer-group' %}
+
+  {%- if settings.cart_type == 'drawer' and template.name != 'cart' -%}
+    {% section 'cart-drawer' %}
+  {%- endif -%}
+
+  <ul hidden>
+    <li id="a11y-refresh-page-message">{{ 'accessibility.refresh_page' | t }}</li>
+    <li id="a11y-new-window-message">{{ 'accessibility.link_messages.new_window' | t }}</li>
+  </ul>
+
+  <script>
+    window.shopUrl = '{{ request.origin }}';
+    window.routes = {
+      cart_add_url: '{{ routes.cart_add_url }}',
+      cart_change_url: '{{ routes.cart_change_url }}',
+      cart_update_url: '{{ routes.cart_update_url }}',
+      cart_url: '{{ routes.cart_url }}',
+      predictive_search_url: '{{ routes.predictive_search_url }}'
+    };
+    window.cartStrings = {
+      error: `{{ 'sections.cart.cart_error' | t }}`,
+      quantityError: `{{ 'sections.cart.cart_quantity_error_html' | t: quantity: '[quantity]' }}`
+    };
+    window.variantStrings = {
+      addToCart: `{{ 'products.product.add_to_cart' | t }}`,
+      soldOut: `{{ 'products.product.sold_out' | t }}`,
+      unavailable: `{{ 'products.product.unavailable' | t }}`
+    };
+  </script>
+</body>
+</html>

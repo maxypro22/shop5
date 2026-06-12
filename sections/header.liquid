@@ -1,0 +1,173 @@
+<header class="header{% if section.settings.sticky %} header--sticky{% endif %}">
+  <div class="page-width header__inner">
+    <div class="header__start">
+      <button type="button" class="header__icon-button header__menu-toggle" aria-label="{{ 'sections.header.menu' | t }}" aria-controls="MenuDrawer" aria-expanded="false" data-drawer-open="MenuDrawer">
+        {% render 'icon', name: 'menu' %}
+      </button>
+
+      {%- if section.settings.logo != blank -%}
+        <a href="{{ routes.root_url }}" class="header__logo">
+          <img
+            src="{{ section.settings.logo | image_url: width: 300 }}"
+            alt="{{ section.settings.logo.alt | default: shop.name | escape }}"
+            width="{{ section.settings.logo_width }}"
+            height="{{ section.settings.logo_width | divided_by: section.settings.logo.aspect_ratio | round }}"
+            class="header__logo-image"
+            style="max-width: {{ section.settings.logo_width }}px;"
+          >
+        </a>
+      {%- else -%}
+        <a href="{{ routes.root_url }}" class="header__logo header__logo--text headline-md">{{ shop.name }}</a>
+      {%- endif -%}
+    </div>
+
+    <nav class="header__nav" aria-label="{{ 'sections.header.menu' | t }}">
+      <ul class="header__menu" role="list">
+        {%- for link in section.settings.menu.links -%}
+          <li class="header__menu-item{% if link.links.size > 0 %} header__menu-item--has-children{% endif %}">
+            {%- if link.links.size > 0 -%}
+              <details class="header__dropdown-details">
+                <summary class="header__menu-link label-md{% if link.current %} header__menu-link--active{% endif %}">
+                  <span>{{ link.title | escape }}</span>
+                  {% render 'icon', name: 'chevron-down', size: 16 %}
+                </summary>
+                <ul class="header__dropdown" role="list">
+                  {%- for child_link in link.links -%}
+                    <li>
+                      <a href="{{ child_link.url }}" class="header__dropdown-link{% if child_link.current %} header__dropdown-link--active{% endif %}">
+                        {{ child_link.title | escape }}
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </details>
+            {%- else -%}
+              <a href="{{ link.url }}" class="header__menu-link label-md{% if link.current %} header__menu-link--active{% endif %}">
+                {{ link.title | escape }}
+              </a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <div class="header__end">
+      {%- if section.settings.show_search -%}
+        <form action="{{ routes.search_url }}" method="get" role="search" class="header__search">
+          <input type="hidden" name="options[prefix]" value="last">
+          <input
+            class="header__search-input"
+            type="search"
+            name="q"
+            placeholder="{{ 'general.search.placeholder' | t }}"
+            aria-label="{{ 'general.search.placeholder' | t }}"
+          >
+          <button type="submit" class="header__search-submit" aria-label="{{ 'general.search.submit' | t }}">
+            {% render 'icon', name: 'search', size: 20 %}
+          </button>
+        </form>
+        <a href="{{ routes.search_url }}" class="header__icon-button header__icon-button--search-mobile" aria-label="{{ 'sections.header.search' | t }}">
+          {% render 'icon', name: 'search' %}
+        </a>
+      {%- endif -%}
+
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}" class="header__icon-button header__icon-button--account" aria-label="{{ 'sections.header.account' | t }}">
+          {% render 'icon', name: 'user' %}
+        </a>
+      {%- endif -%}
+
+      <a href="{{ routes.cart_url }}" class="header__icon-button header__cart" id="cart-icon-bubble" aria-label="{{ 'sections.header.cart_count' | t: count: cart.item_count }}">
+        {% render 'icon', name: 'cart' %}
+        {%- if cart.item_count > 0 -%}
+          <span class="header__cart-count" aria-hidden="true">{{ cart.item_count }}</span>
+        {%- endif -%}
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="MenuDrawer" aria-hidden="true">
+  <div class="drawer__overlay" data-drawer-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="{{ 'sections.header.menu' | t }}">
+    <div class="drawer__header">
+      <span class="headline-sm">{{ shop.name }}</span>
+      <button type="button" class="drawer__close" aria-label="{{ 'accessibility.close' | t }}" data-drawer-close>
+        {% render 'icon', name: 'close' %}
+      </button>
+    </div>
+    <nav class="drawer__nav">
+      <ul class="drawer__menu" role="list">
+        {%- for link in section.settings.menu.links -%}
+          <li>
+            {%- if link.links.size > 0 -%}
+              <details class="drawer__submenu">
+                <summary class="drawer__menu-link">
+                  <span>{{ link.title | escape }}</span>
+                  {% render 'icon', name: 'chevron-down', size: 18 %}
+                </summary>
+                <ul class="drawer__submenu-list" role="list">
+                  {%- for child_link in link.links -%}
+                    <li><a href="{{ child_link.url }}" class="drawer__menu-link drawer__menu-link--child">{{ child_link.title | escape }}</a></li>
+                  {%- endfor -%}
+                </ul>
+              </details>
+            {%- else -%}
+              <a href="{{ link.url }}" class="drawer__menu-link{% if link.current %} drawer__menu-link--active{% endif %}">{{ link.title | escape }}</a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+      <div class="drawer__footer-links">
+        {%- if shop.customer_accounts_enabled -%}
+          <a href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}" class="drawer__menu-link">
+            {% render 'icon', name: 'user', size: 20 %}
+            <span>{{ 'sections.header.account' | t }}</span>
+          </a>
+        {%- endif -%}
+      </div>
+    </nav>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 60,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "label": "Logo width",
+      "default": 120
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Show search bar",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky",
+      "label": "Sticky header",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

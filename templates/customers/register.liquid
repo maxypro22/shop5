@@ -1,0 +1,32 @@
+<div class="section">
+  <div class="page-width page-width--narrow">
+    <div class="auth-card">
+      <h1 class="page-title">{{ 'customer.register.title' | t }}</h1>
+      {%- form 'create_customer', novalidate: 'novalidate', class: 'auth-form' -%}
+        {%- if form.errors -%}
+          <p class="form-message form-message--error">{% render 'icon', name: 'error', size: 16 %} {{ form.errors | default_errors }}</p>
+        {%- endif -%}
+        <div class="contact-form__row">
+          <div class="field">
+            <label class="field__label label-sm" for="RegisterFirstName">{{ 'customer.register.first_name' | t }}</label>
+            <input class="field__input" type="text" name="customer[first_name]" id="RegisterFirstName" autocomplete="given-name">
+          </div>
+          <div class="field">
+            <label class="field__label label-sm" for="RegisterLastName">{{ 'customer.register.last_name' | t }}</label>
+            <input class="field__input" type="text" name="customer[last_name]" id="RegisterLastName" autocomplete="family-name">
+          </div>
+        </div>
+        <div class="field">
+          <label class="field__label label-sm" for="RegisterEmail">{{ 'customer.register.email' | t }}</label>
+          <input class="field__input" type="email" name="customer[email]" id="RegisterEmail" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label class="field__label label-sm" for="RegisterPassword">{{ 'customer.register.password' | t }}</label>
+          <input class="field__input" type="password" name="customer[password]" id="RegisterPassword" autocomplete="new-password" required>
+        </div>
+        <button type="submit" class="button button--primary button--lg button--full">{{ 'customer.register.submit' | t }}</button>
+        <a href="{{ routes.account_login_url }}" class="link label-md auth-form__alt">{{ 'customer.log_in' | t }}</a>
+      {%- endform -%}
+    </div>
+  </div>
+</div>

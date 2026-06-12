@@ -1,0 +1,23 @@
+<div class="section">
+  <div class="page-width page-width--narrow">
+    <div class="auth-card">
+      <h1 class="page-title">{{ 'customer.activate_account.title' | t }}</h1>
+      <p class="body-md">{{ 'customer.activate_account.subtext' | t }}</p>
+      {%- form 'activate_customer_password', class: 'auth-form' -%}
+        {%- if form.errors -%}
+          <p class="form-message form-message--error">{% render 'icon', name: 'error', size: 16 %} {{ form.errors | default_errors }}</p>
+        {%- endif -%}
+        <div class="field">
+          <label class="field__label label-sm" for="ActivatePassword">{{ 'customer.activate_account.password' | t }}</label>
+          <input class="field__input" type="password" name="customer[password]" id="ActivatePassword" autocomplete="new-password" required>
+        </div>
+        <div class="field">
+          <label class="field__label label-sm" for="ActivatePasswordConfirm">{{ 'customer.activate_account.password_confirm' | t }}</label>
+          <input class="field__input" type="password" name="customer[password_confirmation]" id="ActivatePasswordConfirm" autocomplete="new-password" required>
+        </div>
+        <button type="submit" class="button button--primary button--lg button--full">{{ 'customer.activate_account.submit' | t }}</button>
+        <button type="submit" name="decline" class="button button--outline button--full">{{ 'customer.activate_account.cancel' | t }}</button>
+      {%- endform -%}
+    </div>
+  </div>
+</div>

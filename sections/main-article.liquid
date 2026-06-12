@@ -1,0 +1,83 @@
+<div class="section">
+  <div class="page-width page-width--narrow">
+    <article class="article">
+      <header class="article__header">
+        <p class="label-sm article-card__meta">
+          {{ article.published_at | date: format: 'abbreviated_date' }}
+          {%- if article.author != blank %} &middot; {{ 'blogs.article.written_by' | t: author: article.author }}{% endif -%}
+        </p>
+        <h1 class="page-title">{{ article.title | escape }}</h1>
+      </header>
+
+      {%- if article.image -%}
+        <div class="article__image-wrap">
+          <img
+            src="{{ article.image | image_url: width: 1280 }}"
+            srcset="{{ article.image | image_url: width: 720 }} 720w, {{ article.image | image_url: width: 1280 }} 1280w"
+            sizes="(min-width: 990px) 900px, 100vw"
+            alt="{{ article.image.alt | escape }}"
+            width="{{ article.image.width }}"
+            height="{{ article.image.height }}"
+            class="article__image"
+          >
+        </div>
+      {%- endif -%}
+
+      <div class="rte body-md article__content">
+        {{ article.content }}
+      </div>
+
+      <a href="{{ blog.url }}" class="section__link label-md">{% render 'icon', name: 'chevron-start', size: 16 %} {{ 'blogs.article.back_to_blog' | t }}</a>
+    </article>
+
+    {%- if blog.comments_enabled? -%}
+      <div class="article__comments" id="comments">
+        <h2 class="headline-md">{{ 'blogs.article.comments' | t: count: article.comments_count }}</h2>
+        {%- paginate article.comments by 10 -%}
+          {%- for comment in article.comments -%}
+            <div class="article__comment">
+              <p class="label-md">{{ comment.author }}</p>
+              <p class="label-sm article-card__meta">{{ comment.created_at | date: format: 'abbreviated_date' }}</p>
+              <div class="body-md">{{ comment.content }}</div>
+            </div>
+          {%- endfor -%}
+          {% render 'pagination', paginate: paginate %}
+        {%- endpaginate -%}
+
+        {%- form 'new_comment', article, class: 'article__comment-form' -%}
+          <h3 class="headline-sm">{{ 'blogs.article.comment_form_title' | t }}</h3>
+          {%- if form.posted_successfully? -%}
+            <p class="form-message form-message--success">{% render 'icon', name: 'check', size: 16 %}
+              {%- if blog.moderated? %} {{ 'blogs.article.success_moderated' | t }}{% else %} {{ 'blogs.article.success' | t }}{% endif -%}
+            </p>
+          {%- elsif form.errors -%}
+            <p class="form-message form-message--error">{% render 'icon', name: 'error', size: 16 %} {{ form.errors.translated_fields[form.errors.first] | capitalize }} {{ form.errors.messages[form.errors.first] }}</p>
+          {%- endif -%}
+          <div class="field">
+            <label class="field__label label-sm" for="CommentAuthor">{{ 'blogs.article.name' | t }}</label>
+            <input class="field__input" type="text" name="comment[author]" id="CommentAuthor" value="{{ form.author }}" required>
+          </div>
+          <div class="field">
+            <label class="field__label label-sm" for="CommentEmail">{{ 'blogs.article.email' | t }}</label>
+            <input class="field__input" type="email" name="comment[email]" id="CommentEmail" value="{{ form.email }}" required>
+          </div>
+          <div class="field">
+            <label class="field__label label-sm" for="CommentBody">{{ 'blogs.article.message' | t }}</label>
+            <textarea class="field__input" name="comment[body]" id="CommentBody" rows="5" required>{{ form.body }}</textarea>
+          </div>
+          {%- if blog.moderated? -%}
+            <p class="label-sm article-card__meta">{{ 'blogs.article.moderated' | t }}</p>
+          {%- endif -%}
+          <button type="submit" class="button button--primary">{{ 'blogs.article.post' | t }}</button>
+        {%- endform -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Article",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,98 @@
+{%- comment -%}
+  Renders collection/search filters sidebar.
+  Usage: {% render 'facets', results: collection, section_id: section.id %}
+{%- endcomment -%}
+<facet-filters-form>
+  <form id="FacetFiltersForm" class="facets" data-section-id="{{ section_id }}">
+    {%- if results.terms -%}
+      <input type="hidden" name="q" value="{{ results.terms | escape }}">
+      <input name="options[prefix]" type="hidden" value="last">
+    {%- endif -%}
+    <input type="hidden" name="sort_by" value="{{ results.sort_by | default: results.default_sort_by }}">
+
+    <div class="facets__header">
+      <h2 class="facets__title">{{ 'sections.collection_template.filters' | t }}</h2>
+      {%- assign active_count = 0 -%}
+      {%- for filter in results.filters -%}
+        {%- assign active_count = active_count | plus: filter.active_values.size -%}
+        {%- if filter.type == 'price_range' -%}
+          {%- if filter.min_value.value != nil or filter.max_value.value != nil -%}
+            {%- assign active_count = active_count | plus: 1 -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if active_count > 0 -%}
+        <a href="{{ results.url | default: routes.search_url }}" class="facets__clear link">{{ 'sections.collection_template.clear_all' | t }}</a>
+      {%- endif -%}
+    </div>
+
+    {%- for filter in results.filters -%}
+      <details class="facets__group" {% if forloop.index <= 4 %}open{% endif %}>
+        <summary class="facets__summary">
+          <span>{{ filter.label | escape }}</span>
+          {% render 'icon', name: 'chevron-down', size: 18 %}
+        </summary>
+        <div class="facets__content">
+          {%- case filter.type -%}
+            {%- when 'boolean', 'list' -%}
+              <ul class="facets__list" role="list">
+                {%- for value in filter.values -%}
+                  <li class="facets__item">
+                    <label class="facets__label {% if value.count == 0 and value.active == false %}facets__label--disabled{% endif %}">
+                      <input
+                        type="checkbox"
+                        class="facets__checkbox"
+                        name="{{ value.param_name }}"
+                        value="{{ value.value }}"
+                        {% if value.active %}checked{% endif %}
+                        {% if value.count == 0 and value.active == false %}disabled{% endif %}
+                      >
+                      <span class="facets__label-text">{{ value.label | escape }}</span>
+                      <span class="facets__count">({{ value.count }})</span>
+                    </label>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- when 'price_range' -%}
+              {%- assign max_price_amount = filter.range_max | money | strip_html | escape -%}
+              <p class="facets__hint">{{ 'sections.collection_template.highest_price' | t: price: max_price_amount }}</p>
+              <div class="facets__price">
+                <div class="field field--inline">
+                  <label class="field__label" for="Facet-Price-GTE">{{ 'sections.collection_template.from' | t }}</label>
+                  <input
+                    class="field__input"
+                    name="{{ filter.min_value.param_name }}"
+                    id="Facet-Price-GTE"
+                    type="number"
+                    inputmode="decimal"
+                    placeholder="0"
+                    min="0"
+                    max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                    {% if filter.min_value.value %}value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}"{% endif %}
+                  >
+                </div>
+                <div class="field field--inline">
+                  <label class="field__label" for="Facet-Price-LTE">{{ 'sections.collection_template.to' | t }}</label>
+                  <input
+                    class="field__input"
+                    name="{{ filter.max_value.param_name }}"
+                    id="Facet-Price-LTE"
+                    type="number"
+                    inputmode="decimal"
+                    min="0"
+                    max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                    placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                    {% if filter.max_value.value %}value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}"{% endif %}
+                  >
+                </div>
+              </div>
+          {%- endcase -%}
+        </div>
+      </details>
+    {%- endfor -%}
+
+    <noscript>
+      <button type="submit" class="button button--primary button--full">{{ 'sections.collection_template.apply' | t }}</button>
+    </noscript>
+  </form>
+</facet-filters-form>

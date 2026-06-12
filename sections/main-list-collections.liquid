@@ -1,0 +1,38 @@
+<div class="section">
+  <div class="page-width">
+    <h1 class="page-title">{{ 'templates.list_collections.title' | t }}</h1>
+    {%- paginate collections by 16 -%}
+      <ul class="collection-grid" role="list" style="--columns: 4;">
+        {%- for collection in collections -%}
+          <li class="collection-card">
+            <a href="{{ collection.url }}" class="collection-card__link">
+              <div class="collection-card__image-wrap">
+                {%- if collection.featured_image -%}
+                  <img
+                    src="{{ collection.featured_image | image_url: width: 540 }}"
+                    alt="{{ collection.featured_image.alt | escape }}"
+                    loading="lazy"
+                    width="{{ collection.featured_image.width }}"
+                    height="{{ collection.featured_image.height }}"
+                    class="collection-card__image"
+                  >
+                {%- else -%}
+                  {{ 'collection-2' | placeholder_svg_tag: 'collection-card__image placeholder' }}
+                {%- endif -%}
+              </div>
+              <h2 class="collection-card__title headline-sm">{{ collection.title | escape }}</h2>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+      {% render 'pagination', paginate: paginate %}
+    {%- endpaginate -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Collections list page",
+  "settings": []
+}
+{% endschema %}

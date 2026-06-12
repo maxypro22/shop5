@@ -1,0 +1,331 @@
+{
+  "general": {
+    "meta": {
+      "tags": "موسوم بـ \"{{ tags }}\"",
+      "page": "صفحة {{ page }}"
+    },
+    "404": {
+      "title": "الصفحة غير موجودة",
+      "subtext": "الصفحة التي تبحث عنها غير موجودة.",
+      "link": "متابعة التسوق"
+    },
+    "search": {
+      "title": "البحث",
+      "placeholder": "ابحث عن المنتجات...",
+      "submit": "بحث",
+      "no_results": "لا توجد نتائج لـ \"{{ terms }}\". تحقق من الإملاء أو استخدم كلمة أو عبارة مختلفة.",
+      "results_with_count": {
+        "zero": "لا توجد نتائج لـ \"{{ terms }}\"",
+        "one": "نتيجة واحدة لـ \"{{ terms }}\"",
+        "two": "نتيجتان لـ \"{{ terms }}\"",
+        "few": "{{ count }} نتائج لـ \"{{ terms }}\"",
+        "many": "{{ count }} نتيجة لـ \"{{ terms }}\"",
+        "other": "{{ count }} نتيجة لـ \"{{ terms }}\""
+      }
+    },
+    "pagination": {
+      "label": "ترقيم الصفحات",
+      "previous": "السابق",
+      "next": "التالي",
+      "page": "صفحة {{ number }}"
+    },
+    "social": {
+      "follow_title": "تابعنا",
+      "links": {
+        "instagram": "انستغرام",
+        "twitter": "إكس (تويتر)",
+        "facebook": "فيسبوك",
+        "tiktok": "تيك توك",
+        "youtube": "يوتيوب"
+      }
+    },
+    "breadcrumbs": {
+      "home": "الرئيسية"
+    },
+    "share": {
+      "copy_to_clipboard": "نسخ الرابط",
+      "success_message": "تم نسخ الرابط"
+    }
+  },
+  "accessibility": {
+    "skip_to_content": "تخطي إلى المحتوى",
+    "refresh_page": "اختيار أحد الخيارات يؤدي إلى تحديث الصفحة بالكامل.",
+    "close": "إغلاق",
+    "loading": "جارٍ التحميل...",
+    "star_reviews_info": "{{ rating_value }} من {{ rating_max }} نجوم",
+    "vendor": "العلامة التجارية:",
+    "link_messages": {
+      "new_window": "يفتح في نافذة جديدة."
+    }
+  },
+  "sections": {
+    "header": {
+      "menu": "القائمة",
+      "cart_count": "السلة، {{ count }} منتجات",
+      "account": "حسابي",
+      "search": "بحث",
+      "wishlist": "المفضلة"
+    },
+    "announcement": {
+      "label": "إعلان"
+    },
+    "cart": {
+      "title": "سلة التسوق",
+      "empty": "سلة التسوق فارغة",
+      "continue_shopping": "متابعة التسوق",
+      "checkout": "إتمام الشراء",
+      "view_cart": "عرض السلة",
+      "subtotal": "المجموع الفرعي",
+      "taxes_and_shipping_at_checkout": "يتم احتساب الضرائب والشحن عند إتمام الشراء",
+      "remove": "إزالة",
+      "note": "ملاحظات خاصة بالطلب",
+      "update": "تحديث",
+      "quantity": "الكمية",
+      "cart_error": "حدث خطأ أثناء تحديث السلة. يرجى المحاولة مرة أخرى.",
+      "cart_quantity_error_html": "يمكنك إضافة [quantity] فقط من هذا المنتج إلى سلتك.",
+      "free_shipping": "مجاناً",
+      "secure_checkout": "دفع آمن ومشفر 100%"
+    },
+    "collection_list": {
+      "view_all": "عرض الكل"
+    },
+    "featured_collection": {
+      "view_all": "عرض الكل"
+    },
+    "newsletter": {
+      "label": "البريد الإلكتروني",
+      "placeholder": "بريدك الإلكتروني",
+      "submit": "اشتراك",
+      "success": "شكراً لاشتراكك!"
+    },
+    "footer": {
+      "payment": "طرق الدفع",
+      "copyright": "جميع الحقوق محفوظة"
+    },
+    "collection_template": {
+      "title": "المجموعة",
+      "empty": "لا توجد منتجات",
+      "use_fewer_filters_html": "استخدم عدداً أقل من الفلاتر أو <a href=\"{{ link }}\" class=\"link\">امسح الكل</a>",
+      "filters": "الفلاتر",
+      "filter_and_sort": "الفلترة والترتيب",
+      "apply": "تطبيق",
+      "clear_all": "مسح الكل",
+      "sort_by": "ترتيب حسب",
+      "product_count": {
+        "zero": "لا توجد منتجات",
+        "one": "منتج واحد",
+        "two": "منتجان",
+        "few": "{{ count }} منتجات",
+        "many": "{{ count }} منتجاً",
+        "other": "{{ count }} منتج"
+      },
+      "from": "من",
+      "to": "إلى",
+      "highest_price": "أعلى سعر هو {{ price }}"
+    },
+    "related_products": {
+      "heading": "منتجات ذات صلة"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "إضافة إلى السلة",
+      "adding": "جارٍ الإضافة...",
+      "added": "تمت الإضافة إلى السلة",
+      "sold_out": "نفدت الكمية",
+      "unavailable": "غير متوفر",
+      "on_sale": "خصم",
+      "new_arrival": "وصل حديثاً",
+      "quantity": "الكمية",
+      "vendor": "العلامة التجارية",
+      "sku": "رمز المنتج",
+      "description": "الوصف",
+      "shipping_returns": "الشحن والإرجاع",
+      "reviews": "التقييمات",
+      "view_details": "عرض التفاصيل",
+      "buy_now": "اشترِ الآن",
+      "tax_included": "شامل الضريبة.",
+      "media": {
+        "gallery_viewer": "عارض الصور",
+        "load_image": "عرض الصورة {{ index }} في المعرض"
+      },
+      "price": {
+        "regular_price": "السعر الأصلي",
+        "sale_price": "سعر الخصم",
+        "from_price_html": "ابتداءً من {{ price }}"
+      },
+      "inventory_in_stock": "متوفر",
+      "inventory_low_stock": "كمية محدودة",
+      "pickup_availability": "التوفر"
+    },
+    "facets": {
+      "price_range": "نطاق السعر",
+      "rating": "تقييم النجوم",
+      "availability": "التوفر",
+      "in_stock_only": "المتوفر فقط",
+      "more": "عرض المزيد",
+      "reset": "إعادة تعيين"
+    }
+  },
+  "blogs": {
+    "article": {
+      "written_by": "بقلم {{ author }}",
+      "read_more": "اقرأ المزيد",
+      "back_to_blog": "العودة إلى المدونة",
+      "comments": {
+        "zero": "لا توجد تعليقات",
+        "one": "تعليق واحد",
+        "two": "تعليقان",
+        "few": "{{ count }} تعليقات",
+        "many": "{{ count }} تعليقاً",
+        "other": "{{ count }} تعليق"
+      },
+      "comment_form_title": "اترك تعليقاً",
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "message": "التعليق",
+      "post": "نشر التعليق",
+      "moderated": "يرجى ملاحظة أن التعليقات تحتاج إلى موافقة قبل نشرها.",
+      "success_moderated": "تم إرسال تعليقك بنجاح. سيظهر بعد المراجعة.",
+      "success": "تم نشر تعليقك بنجاح!"
+    }
+  },
+  "templates": {
+    "contact": {
+      "title": "تواصل معنا",
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "phone": "رقم الجوال",
+      "message": "الرسالة",
+      "send": "إرسال الرسالة",
+      "post_success": "شكراً لتواصلك معنا. سنرد عليك في أقرب وقت ممكن."
+    },
+    "list_collections": {
+      "title": "المجموعات"
+    },
+    "cart": {
+      "title": "سلة التسوق",
+      "product": "المنتج",
+      "price": "السعر",
+      "quantity": "الكمية",
+      "total": "الإجمالي"
+    }
+  },
+  "customer": {
+    "account": {
+      "title": "حسابي",
+      "details": "تفاصيل الحساب",
+      "view_addresses": "عرض العناوين",
+      "return": "العودة إلى تفاصيل الحساب"
+    },
+    "account_fallback": "الحساب",
+    "log_in": "تسجيل الدخول",
+    "log_out": "تسجيل الخروج",
+    "login_page": {
+      "title": "تسجيل الدخول",
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "forgot_password": "نسيت كلمة المرور؟",
+      "sign_in": "دخول",
+      "create_account": "إنشاء حساب",
+      "guest_title": "المتابعة كزائر",
+      "guest_continue": "متابعة"
+    },
+    "recover_password": {
+      "title": "إعادة تعيين كلمة المرور",
+      "subtext": "سنرسل لك بريداً إلكترونياً لإعادة تعيين كلمة المرور",
+      "submit": "إرسال",
+      "cancel": "إلغاء",
+      "success": "أرسلنا لك بريداً إلكترونياً يحتوي على رابط لتحديث كلمة المرور."
+    },
+    "register": {
+      "title": "إنشاء حساب",
+      "first_name": "الاسم الأول",
+      "last_name": "اسم العائلة",
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "submit": "إنشاء"
+    },
+    "reset_password": {
+      "title": "إعادة تعيين كلمة مرور الحساب",
+      "subtext": "أدخل كلمة مرور جديدة",
+      "password": "كلمة المرور",
+      "password_confirm": "تأكيد كلمة المرور",
+      "submit": "إعادة تعيين"
+    },
+    "activate_account": {
+      "title": "تفعيل الحساب",
+      "subtext": "أنشئ كلمة المرور لتفعيل حسابك.",
+      "password": "كلمة المرور",
+      "password_confirm": "تأكيد كلمة المرور",
+      "submit": "تفعيل الحساب",
+      "cancel": "رفض الدعوة"
+    },
+    "addresses": {
+      "title": "العناوين",
+      "default": "الافتراضي",
+      "add_new": "إضافة عنوان جديد",
+      "edit_address": "تعديل العنوان",
+      "first_name": "الاسم الأول",
+      "last_name": "اسم العائلة",
+      "company": "الشركة",
+      "address1": "العنوان 1",
+      "address2": "العنوان 2",
+      "city": "المدينة",
+      "country": "الدولة/المنطقة",
+      "province": "المحافظة",
+      "zip": "الرمز البريدي",
+      "phone": "الهاتف",
+      "set_default": "تعيين كعنوان افتراضي",
+      "add": "إضافة العنوان",
+      "update": "تحديث العنوان",
+      "cancel": "إلغاء",
+      "edit": "تعديل",
+      "delete": "حذف",
+      "delete_confirm": "هل أنت متأكد من رغبتك في حذف هذا العنوان؟"
+    },
+    "orders": {
+      "title": "سجل الطلبات",
+      "order_number": "الطلب",
+      "date": "التاريخ",
+      "payment_status": "حالة الدفع",
+      "fulfillment_status": "حالة الشحن",
+      "total": "الإجمالي",
+      "none": "لم تقم بأي طلبات بعد."
+    },
+    "order": {
+      "title": "الطلب {{ name }}",
+      "date_html": "تم الطلب في {{ date }}",
+      "cancelled_html": "تم إلغاء الطلب في {{ date }}",
+      "cancelled_reason": "السبب: {{ reason }}",
+      "billing_address": "عنوان الفوترة",
+      "payment_status": "حالة الدفع",
+      "shipping_address": "عنوان الشحن",
+      "fulfillment_status": "حالة الشحن",
+      "discount": "الخصم",
+      "shipping": "الشحن",
+      "tax": "الضريبة",
+      "product": "المنتج",
+      "sku": "رمز المنتج",
+      "price": "السعر",
+      "quantity": "الكمية",
+      "total": "الإجمالي",
+      "fulfilled_at_html": "تم الشحن {{ date }}",
+      "subtotal": "المجموع الفرعي"
+    }
+  },
+  "gift_cards": {
+    "issued": {
+      "title": "إليك بطاقة هدية بقيمة {{ value }} من {{ shop }}!",
+      "subtext": "بطاقة الهدية الخاصة بك",
+      "gift_card_code": "رمز بطاقة الهدية",
+      "shop_link": "زيارة المتجر",
+      "add_to_apple_wallet": "إضافة إلى محفظة Apple",
+      "qr_image_alt": "رمز QR — امسحه لاستخدام بطاقة الهدية",
+      "copy_code": "نسخ الرمز",
+      "expired": "منتهية الصلاحية",
+      "copy_code_success": "تم نسخ الرمز بنجاح",
+      "print_gift_card": "طباعة"
+    }
+  }
+}

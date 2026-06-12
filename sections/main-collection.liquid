@@ -1,0 +1,112 @@
+<div class="section">
+  <div class="page-width">
+    <div class="collection-header">
+      <div>
+        <h1 class="collection-header__title">{{ collection.title | escape }}</h1>
+        {%- if collection.description != blank -%}
+          <div class="collection-header__description rte body-md">{{ collection.description }}</div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- paginate collection.products by section.settings.products_per_page -%}
+      <div class="collection-layout{% unless section.settings.enable_filtering %} collection-layout--no-sidebar{% endunless %}">
+        {%- if section.settings.enable_filtering -%}
+          <aside class="collection-sidebar" id="CollectionSidebar">
+            <div class="collection-sidebar__panel">
+              <div class="drawer__header collection-sidebar__mobile-header">
+                <span class="headline-sm">{{ 'sections.collection_template.filter_and_sort' | t }}</span>
+                <button type="button" class="drawer__close" aria-label="{{ 'accessibility.close' | t }}" data-sidebar-close>
+                  {% render 'icon', name: 'close' %}
+                </button>
+              </div>
+              {% render 'facets', results: collection, section_id: section.id %}
+            </div>
+          </aside>
+        {%- endif -%}
+
+        <div class="collection-products" id="ProductGridContainer">
+          <div class="collection-toolbar">
+            <p class="collection-toolbar__count label-md">
+              {{ 'sections.collection_template.product_count' | t: count: collection.products_count }}
+            </p>
+            <div class="collection-toolbar__actions">
+              {%- if section.settings.enable_filtering -%}
+                <button type="button" class="button button--outline collection-toolbar__filter-toggle" data-sidebar-open aria-controls="CollectionSidebar">
+                  {% render 'icon', name: 'filter', size: 18 %}
+                  <span>{{ 'sections.collection_template.filters' | t }}</span>
+                </button>
+              {%- endif -%}
+              {%- if section.settings.enable_sorting -%}
+                <div class="collection-toolbar__sort">
+                  <label class="visually-hidden" for="SortBy">{{ 'sections.collection_template.sort_by' | t }}</label>
+                  <select name="sort_by" id="SortBy" class="field__select" data-sort-select>
+                    {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+                    {%- for option in collection.sort_options -%}
+                      <option value="{{ option.value | escape }}" {% if option.value == sort_by %}selected{% endif %}>{{ option.name | escape }}</option>
+                    {%- endfor -%}
+                  </select>
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+
+          {%- if collection.products.size == 0 -%}
+            <div class="empty-state">
+              <p class="headline-sm">{{ 'sections.collection_template.empty' | t }}</p>
+              <p class="body-md">{{ 'sections.collection_template.use_fewer_filters_html' | t: link: collection.url }}</p>
+            </div>
+          {%- else -%}
+            <ul class="product-grid" role="list" style="--columns: {{ section.settings.columns }};">
+              {%- for product in collection.products -%}
+                <li class="product-grid__item">
+                  {% render 'card-product', card_product: product %}
+                </li>
+              {%- endfor -%}
+            </ul>
+            {% render 'pagination', paginate: paginate %}
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endpaginate -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Collection page",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 8,
+      "max": 36,
+      "step": 4,
+      "label": "Products per page",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "label": "Columns on desktop",
+      "default": 3
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "label": "Enable filtering",
+      "default": true,
+      "info": "Customize filters in Search & Discovery app"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "label": "Enable sorting",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

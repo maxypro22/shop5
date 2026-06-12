@@ -1,0 +1,48 @@
+<div class="section">
+  <div class="page-width page-width--narrow">
+    <div class="auth-card">
+      <h1 class="page-title">{{ 'customer.login_page.title' | t }}</h1>
+
+      {%- form 'customer_login', novalidate: 'novalidate', class: 'auth-form' -%}
+        {%- if form.errors -%}
+          <p class="form-message form-message--error">{% render 'icon', name: 'error', size: 16 %} {{ form.errors | default_errors }}</p>
+        {%- endif -%}
+        <div class="field">
+          <label class="field__label label-sm" for="CustomerEmail">{{ 'customer.login_page.email' | t }}</label>
+          <input class="field__input" type="email" name="customer[email]" id="CustomerEmail" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label class="field__label label-sm" for="CustomerPassword">{{ 'customer.login_page.password' | t }}</label>
+          <input class="field__input" type="password" name="customer[password]" id="CustomerPassword" autocomplete="current-password" required>
+        </div>
+        <a href="#recover" class="link label-md">{{ 'customer.login_page.forgot_password' | t }}</a>
+        <button type="submit" class="button button--primary button--lg button--full">{{ 'customer.login_page.sign_in' | t }}</button>
+        <a href="{{ routes.account_register_url }}" class="link label-md auth-form__alt">{{ 'customer.login_page.create_account' | t }}</a>
+      {%- endform -%}
+    </div>
+
+    <div class="auth-card" id="recover">
+      <h2 class="headline-md">{{ 'customer.recover_password.title' | t }}</h2>
+      <p class="body-md">{{ 'customer.recover_password.subtext' | t }}</p>
+      {%- form 'recover_customer_password', class: 'auth-form' -%}
+        {%- if form.posted_successfully? -%}
+          <p class="form-message form-message--success">{% render 'icon', name: 'check', size: 16 %} {{ 'customer.recover_password.success' | t }}</p>
+        {%- endif -%}
+        <div class="field">
+          <label class="field__label label-sm" for="RecoverEmail">{{ 'customer.login_page.email' | t }}</label>
+          <input class="field__input" type="email" name="email" id="RecoverEmail" autocomplete="email" required>
+        </div>
+        <button type="submit" class="button button--outline button--full">{{ 'customer.recover_password.submit' | t }}</button>
+      {%- endform -%}
+    </div>
+
+    {%- if shop.checkout.guest_login -%}
+      <div class="auth-card">
+        <h2 class="headline-md">{{ 'customer.login_page.guest_title' | t }}</h2>
+        {%- form 'guest_login' -%}
+          <button type="submit" class="button button--outline button--full">{{ 'customer.login_page.guest_continue' | t }}</button>
+        {%- endform -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>

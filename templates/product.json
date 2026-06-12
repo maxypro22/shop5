@@ -1,0 +1,31 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": { "type": "vendor", "settings": {} },
+        "title": { "type": "title", "settings": {} },
+        "price": { "type": "price", "settings": {} },
+        "variant_picker": { "type": "variant_picker", "settings": {} },
+        "quantity": { "type": "quantity", "settings": {} },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true
+          }
+        },
+        "trust": { "type": "trust", "settings": {} }
+      },
+      "block_order": ["vendor", "title", "price", "variant_picker", "quantity", "buy_buttons", "trust"],
+      "settings": {}
+    },
+    "related": {
+      "type": "related-products",
+      "settings": {
+        "products_count": 4,
+        "columns": 4
+      }
+    }
+  },
+  "order": ["main", "related"]
+}

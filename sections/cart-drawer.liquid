@@ -1,0 +1,96 @@
+<cart-drawer class="drawer drawer--cart{% if cart == empty %} is-empty{% endif %}" id="CartDrawer" aria-hidden="true">
+  <div class="drawer__overlay" data-drawer-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="{{ 'sections.cart.title' | t }}">
+    <div class="drawer__header">
+      <span class="headline-sm">{{ 'sections.cart.title' | t }} {% if cart.item_count > 0 %}({{ cart.item_count }}){% endif %}</span>
+      <button type="button" class="drawer__close" aria-label="{{ 'accessibility.close' | t }}" data-drawer-close>
+        {% render 'icon', name: 'close' %}
+      </button>
+    </div>
+
+    {%- if cart == empty -%}
+      <div class="cart-drawer__empty">
+        {% render 'icon', name: 'cart', size: 48 %}
+        <p class="headline-sm">{{ 'sections.cart.empty' | t }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="button button--primary" data-drawer-close>{{ 'sections.cart.continue_shopping' | t }}</a>
+      </div>
+    {%- else -%}
+      <div class="cart-drawer__items">
+        {%- for item in cart.items -%}
+          <div class="cart-item" data-line="{{ forloop.index }}">
+            <a href="{{ item.url }}" class="cart-item__media" tabindex="-1">
+              {%- if item.image -%}
+                <img
+                  src="{{ item.image | image_url: width: 160 }}"
+                  alt="{{ item.image.alt | escape }}"
+                  loading="lazy"
+                  width="80"
+                  height="80"
+                  class="cart-item__image"
+                >
+              {%- else -%}
+                {{ 'product-1' | placeholder_svg_tag: 'cart-item__image placeholder' }}
+              {%- endif -%}
+            </a>
+            <div class="cart-item__details">
+              <a href="{{ item.url }}" class="cart-item__title label-md">{{ item.product.title | escape }}</a>
+              {%- unless item.product.has_only_default_variant -%}
+                <p class="cart-item__variant label-sm">{{ item.variant.title | escape }}</p>
+              {%- endunless -%}
+              {%- if item.original_price != item.final_price -%}
+                <p class="cart-item__price label-md">
+                  <span class="price__current">{{ item.final_price | money }}</span>
+                  <s class="price__compare">{{ item.original_price | money }}</s>
+                </p>
+              {%- else -%}
+                <p class="cart-item__price label-md">{{ item.original_price | money }}</p>
+              {%- endif -%}
+
+              <div class="cart-item__actions">
+                {% render 'quantity-input', value: item.quantity, name: 'updates[]', line: forloop.index %}
+                <button
+                  type="button"
+                  class="cart-item__remove"
+                  aria-label="{{ 'sections.cart.remove' | t }} - {{ item.title | escape }}"
+                  data-cart-remove
+                  data-index="{{ forloop.index }}"
+                >
+                  {% render 'icon', name: 'trash', size: 18 %}
+                </button>
+              </div>
+            </div>
+            <div class="cart-item__line-total label-md">{{ item.final_line_price | money }}</div>
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <div class="cart-drawer__footer">
+        {%- if settings.cart_show_note -%}
+          <details class="cart-note">
+            <summary class="label-md">{{ 'sections.cart.note' | t }}</summary>
+            <textarea class="field__input cart-note__input" name="note" form="CartDrawerForm" placeholder="{{ 'sections.cart.note' | t }}">{{ cart.note }}</textarea>
+          </details>
+        {%- endif -%}
+        <div class="cart-drawer__subtotal">
+          <span class="headline-sm">{{ 'sections.cart.subtotal' | t }}</span>
+          <span class="headline-sm">{{ cart.total_price | money }}</span>
+        </div>
+        <p class="cart-drawer__taxes label-sm">{{ 'sections.cart.taxes_and_shipping_at_checkout' | t }}</p>
+        <form action="{{ routes.cart_url }}" method="post" id="CartDrawerForm">
+          <button type="submit" name="checkout" class="button button--primary button--lg button--full">
+            {{ 'sections.cart.checkout' | t }}
+          </button>
+        </form>
+        <a href="{{ routes.cart_url }}" class="cart-drawer__view-cart link label-md">{{ 'sections.cart.view_cart' | t }}</a>
+        <p class="cart-drawer__secure label-sm">{% render 'icon', name: 'lock', size: 14 %} {{ 'sections.cart.secure_checkout' | t }}</p>
+      </div>
+    {%- endif -%}
+  </div>
+</cart-drawer>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": []
+}
+{% endschema %}

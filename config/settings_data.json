@@ -1,0 +1,24 @@
+{
+  "current": {
+    "color_primary": "#4f46e5",
+    "color_primary_dark": "#3525cd",
+    "color_on_primary": "#ffffff",
+    "color_background": "#f8f9fa",
+    "color_surface": "#ffffff",
+    "color_border": "#e5e7eb",
+    "color_text": "#191c1d",
+    "color_text_subdued": "#555f6f",
+    "color_inverse": "#191c1d",
+    "color_on_inverse": "#f0f1f2",
+    "page_width": 1280,
+    "section_spacing": 48,
+    "radius_button": 8,
+    "radius_card": 16,
+    "card_image_ratio": "1",
+    "card_show_vendor": false,
+    "card_show_quick_add": true,
+    "card_show_sale_badge": true,
+    "cart_type": "drawer",
+    "cart_show_note": false
+  }
+}

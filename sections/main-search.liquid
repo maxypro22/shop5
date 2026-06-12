@@ -1,0 +1,70 @@
+<div class="section">
+  <div class="page-width">
+    <div class="search-header">
+      <h1 class="page-title">{{ 'general.search.title' | t }}</h1>
+      <form action="{{ routes.search_url }}" method="get" role="search" class="search-form">
+        <input type="hidden" name="options[prefix]" value="last">
+        <div class="newsletter-field">
+          <input
+            class="newsletter-field__input"
+            type="search"
+            name="q"
+            value="{{ search.terms | escape }}"
+            placeholder="{{ 'general.search.placeholder' | t }}"
+            aria-label="{{ 'general.search.placeholder' | t }}"
+          >
+          <button type="submit" class="newsletter-field__submit button button--primary">{{ 'general.search.submit' | t }}</button>
+        </div>
+      </form>
+      {%- if search.performed -%}
+        <p class="body-md search-header__count">
+          {%- if search.results_count > 0 -%}
+            {{ 'general.search.results_with_count' | t: terms: search.terms, count: search.results_count }}
+          {%- else -%}
+            {{ 'general.search.no_results' | t: terms: search.terms }}
+          {%- endif -%}
+        </p>
+      {%- endif -%}
+    </div>
+
+    {%- if search.performed and search.results_count > 0 -%}
+      {%- paginate search.results by 12 -%}
+        <ul class="product-grid" role="list" style="--columns: 4;">
+          {%- for item in search.results -%}
+            <li class="product-grid__item">
+              {%- case item.object_type -%}
+                {%- when 'product' -%}
+                  {% render 'card-product', card_product: item %}
+                {%- when 'article' -%}
+                  <article class="article-card">
+                    {%- if item.image -%}
+                      <a href="{{ item.url }}" class="article-card__media" tabindex="-1">
+                        <img src="{{ item.image | image_url: width: 540 }}" alt="{{ item.image.alt | escape }}" loading="lazy" width="{{ item.image.width }}" height="{{ item.image.height }}" class="article-card__image">
+                      </a>
+                    {%- endif -%}
+                    <div class="article-card__content">
+                      <h3 class="headline-sm"><a href="{{ item.url }}" class="product-card__link">{{ item.title | escape }}</a></h3>
+                    </div>
+                  </article>
+                {%- when 'page' -%}
+                  <article class="article-card">
+                    <div class="article-card__content">
+                      <h3 class="headline-sm"><a href="{{ item.url }}" class="product-card__link">{{ item.title | escape }}</a></h3>
+                    </div>
+                  </article>
+              {%- endcase -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+        {% render 'pagination', paginate: paginate %}
+      {%- endpaginate -%}
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Search page",
+  "settings": []
+}
+{% endschema %}

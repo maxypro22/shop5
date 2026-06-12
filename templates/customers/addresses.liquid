@@ -1,0 +1,43 @@
+<div class="section">
+  <div class="page-width page-width--narrow">
+    <a href="{{ routes.account_url }}" class="link label-md">{% render 'icon', name: 'chevron-start', size: 16 %} {{ 'customer.account.return' | t }}</a>
+    <h1 class="page-title">{{ 'customer.addresses.title' | t }}</h1>
+
+    <div class="auth-card">
+      <button type="button" class="button button--primary" data-address-toggle="AddressNew">{{ 'customer.addresses.add_new' | t }}</button>
+      <div id="AddressNew" hidden>
+        {%- form 'customer_address', customer.new_address, class: 'auth-form' -%}
+          {% render 'address-form-fields', form: form %}
+          <button type="submit" class="button button--primary">{{ 'customer.addresses.add' | t }}</button>
+          <button type="button" class="button button--outline" data-address-toggle="AddressNew">{{ 'customer.addresses.cancel' | t }}</button>
+        {%- endform -%}
+      </div>
+    </div>
+
+    {%- paginate customer.addresses by 6 -%}
+      {%- for address in customer.addresses -%}
+        <div class="auth-card">
+          {%- if address == customer.default_address -%}
+            <span class="badge badge--new">{{ 'customer.addresses.default' | t }}</span>
+          {%- endif -%}
+          {{ address | format_address }}
+          <div class="address-actions">
+            <button type="button" class="button button--outline" data-address-toggle="EditAddress_{{ address.id }}">{{ 'customer.addresses.edit' | t }}</button>
+            {%- form 'customer_address', address, class: 'address-delete-form' -%}
+              <input type="hidden" name="_method" value="delete">
+              <button type="submit" class="button button--outline button--danger" data-confirm-message="{{ 'customer.addresses.delete_confirm' | t }}">{{ 'customer.addresses.delete' | t }}</button>
+            {%- endform -%}
+          </div>
+          <div id="EditAddress_{{ address.id }}" hidden>
+            {%- form 'customer_address', address, class: 'auth-form' -%}
+              {% render 'address-form-fields', form: form %}
+              <button type="submit" class="button button--primary">{{ 'customer.addresses.update' | t }}</button>
+              <button type="button" class="button button--outline" data-address-toggle="EditAddress_{{ address.id }}">{{ 'customer.addresses.cancel' | t }}</button>
+            {%- endform -%}
+          </div>
+        </div>
+      {%- endfor -%}
+      {% render 'pagination', paginate: paginate %}
+    {%- endpaginate -%}
+  </div>
+</div>
